@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36246675/README.md)
 # Western Region Advisor Hub
 
 A home base for Western Region undergraduate chapter advisors of Sigma Gamma Rho Sorority, Inc.: the Advisor's Manual and documents, chapter oversight, Area Advisors and escalation, and SOP submissions.
@@ -9,15 +8,15 @@ This folder is the complete website. It runs for free on GitHub Pages and connec
 
 | Path | What it is |
 | --- | --- |
-| `src/content/site.js` | **All of the hub's words, sections, links and forms.** This is the file you edit. |
-| `apps-script/Code.gs` | The Google Apps Script that receives forms (step 5) |
-| `supabase/setup.sql` | The database setup for accounts and site text (step 4) |
-| `.github/workflows/deploy.yml` | Publishes the site every time you save a change to GitHub |
-| `src/` everything else | The app itself; you should not need to change it |
+| `site.js` | **All of the hub's words, sections, links and forms.** This is the file you edit. |
+| `Code.gs` | The Google Apps Script that receives forms (step 5) |
+| `setup.sql` | The database setup for accounts and site text (step 4) |
+| `.github/workflows/deploy.yml` | Publishes the site every time you save a change to GitHub (a hidden folder; see step 2) |
+| All other `.jsx`, `.js` and `.css` files | The app itself; you should not need to change them |
 
 ## Edit the content
 
-Open `src/content/site.js` in any text editor (on GitHub you can click the file, then the pencil icon).
+Open `site.js` in any text editor (on GitHub you can click the file, then the pencil icon).
 
 - The `LINKS` list at the top holds every Drive, Sheets and sign-up link. Paste each address between the quotes. An empty link shows "link coming soon".
 - Each section has `items`. An item is a `guide`, `link`, `form` or `calendar`.
@@ -43,25 +42,15 @@ Open the address it prints, usually http://localhost:5173.
 ### 2. Put it on GitHub
 
 1. On GitHub, create a **public** repository named `wr-advisor-hub`.
-2. Upload this folder to it. The easiest way is [GitHub Desktop](https://desktop.github.com): **File > Add local repository**, choose this folder, publish it to `wr-advisor-hub`. Or, in a terminal:
-
-   ```bash
-   git init
-   git add .
-   git commit -m "First version of the hub"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME/wr-advisor-hub.git
-   git push -u origin main
-   ```
-
-   Do not upload `node_modules` or `.env`; the included `.gitignore` leaves them out.
+2. On the repository page, click **Add file > Upload files**, then **choose your files**. Select every file in this folder (Ctrl + A on Windows, Cmd + A on a Mac) and click **Commit changes**. Every file sits at the top level, so no folders are needed.
+   Then add the publishing file, which lives in a hidden folder: click **Add file > Create new file**, type the name `.github/workflows/deploy.yml` exactly, paste in the contents of `deploy.yml` from this folder's `.github/workflows` (or the separate copy you were sent), and click **Commit changes**.
 3. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
 4. Open the **Actions** tab. When "Publish the hub" shows a green check, the hub is live at `https://USERNAME.github.io/wr-advisor-hub/`.
 
 ### 3. Create the Supabase project (accounts and site text)
 
 1. At [supabase.com](https://supabase.com), create a project. Save the database password somewhere safe.
-2. Open **SQL Editor**, paste all of `supabase/setup.sql`, and click **Run**.
+2. Open **SQL Editor**, paste all of `setup.sql`, and click **Run**.
 3. Open **Authentication > URL Configuration**:
    - **Site URL**: `https://USERNAME.github.io/wr-advisor-hub/`
    - **Redirect URLs**: add `https://USERNAME.github.io/wr-advisor-hub/my-hub` and `http://localhost:5173/**`
@@ -89,7 +78,7 @@ Signed in as the regional Google account:
 
 1. In Google Drive, create a folder **Advisor Hub Uploads** and a folder **Advisor Hub Docs**. Each folder's ID is the long code after `/folders/` in its address.
 2. Create a Google Sheet **Advisor Hub Submissions Log**. In row 1 type: Timestamp, Form, Name, Chapter, Email, All fields, Files folder, File count. Its ID is the code between `/d/` and `/edit`.
-3. In that Sheet choose **Extensions > Apps Script**. Delete what is there and paste all of `apps-script/Code.gs`.
+3. In that Sheet choose **Extensions > Apps Script**. Delete what is there and paste all of `Code.gs`.
 4. Click **Project Settings** (gear) > **Script Properties** and add:
    - `ACCESS_CODE`: the access code
    - `UPLOADS_FOLDER_ID`, `DOCS_FOLDER_ID`, `LOG_SHEET_ID`: the IDs from 1 and 2
